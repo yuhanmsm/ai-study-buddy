@@ -16,9 +16,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-#app.mount("../frontend", StaticFiles(directory="static"), name="static")
-#HTML_FILE = os.path.join("static", "../frontend/main.html")
-
 
 @app.get("/")
 def root():
