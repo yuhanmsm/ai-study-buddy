@@ -3,20 +3,16 @@
     <head>
         <link rel="stylesheet" href="main.css">
         <title>AI Study Buddy</title>
+        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     </head>
     <body>
         <div class="container">
             <h1>Your AI study buddy</h1>
             <input type="text" id="question" name="question" placeholder="Ask away!">
-            <button id="sendButton" onclick="readQuestion()">Send</button>
+            <button id="sendButton" onclick="processQuestion()">Send</button>
 
             <div id="chat-history">
-                <div class="message-bubble">
-                    <p id="message"></p>
-                </div>
-                <div class="response-bubble">
-                    <p id="response"></p>
-                </div>
+                
             </div>
         </div>
     </body>

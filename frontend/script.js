@@ -1,15 +1,35 @@
-async function readQuestion() {
-    const send_button = document.getElementById("sendButton");
-    send_button.disabled = true;
+const chat_history = document.getElementById('chat-history');
 
+function add_user_message_bubble(user_question) {
+    const new_message_bubble = document.createElement('div');
+    new_message_bubble.classList.add('message-bubble');
+    new_message_bubble.textContent = user_question;
+    
+    chat_history.appendChild(new_message_bubble);
+    chat_history.scrollTop = chat_history.scrollHeight;
+}
+
+function add_ai_message_bubble(ai_response) {
+    const new_message_bubble = document.createElement('div');
+    new_message_bubble.classList.add('response-bubble');
+    new_message_bubble.innerHTML = ai_response;
+    
+    chat_history.appendChild(new_message_bubble);
+    chat_history.scrollTop = chat_history.scrollHeight;
+}
+
+async function processQuestion() {
+    const send_button = document.getElementById("sendButton");
     const user_question = document.getElementById("question").value;
 
-    document.getElementById("message").textContent = user_question;
+    send_button.disabled = true;
+
+    add_user_message_bubble(user_question);
     
     const user_question_json = {
         question: user_question
-
     };
+
     try { 
         console.log(user_question_json);
         const response = await fetch("http://127.0.0.1:8000/chat", { 
@@ -25,11 +45,11 @@ async function readQuestion() {
         const api_response = await response.json();
         console.log(api_response);
         
-        document.getElementById('response').textContent = api_response['answer'];
+        add_ai_message_bubble(marked.parse(api_response['answer']));
         }
     catch (error) {
-        document.getElementById('response').textContent = 
-        "Sorry, I'm experiencing technical difficulties. \nPlease try again.";   
+        add_ai_message_bubble("Sorry, I'm experiencing technical difficulties. Please try again.");   
     }
+    
     send_button.disabled = false;
 }
