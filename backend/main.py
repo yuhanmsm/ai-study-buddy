@@ -2,11 +2,13 @@ from fastapi import FastAPI
 #from fastapi.responses import FileResponse
 #from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
-from models import ChatRequest
+from models import *
 import ai
-import os
 
 app = FastAPI()
+
+user_history = []
+conversation_history = []
 
 app.add_middleware(
     CORSMiddleware,
@@ -19,12 +21,23 @@ app.add_middleware(
 
 @app.get("/")
 def root():
-    #return FileResponse(HTML_FILE)
     return {"message": "This site is working!"}
 
 
 @app.post("/chat")
 def test_response(request: ChatRequest):
-    #items.append(item)
-    response = ai.ask_ai(request.question)
-    return {"answer": response}
+    user_question = request.question
+
+    content = [{"type": "text", "text": user_question}]
+    user_input = {"type": "user_input", "content": content}
+
+    user_history.append(user_input)
+    conversation_history.append(Message(role="user", text=user_question))
+
+    response = ai.ask_ai(user_history)
+    ai_response = response.steps[-1]
+    
+    return_response = ai_response.content[0].text
+    conversation_history.append(Message(role="model", text=return_response))
+
+    return {"answer": return_response}

@@ -46,10 +46,10 @@ async function processQuestion() {
         console.log(api_response);
         
         add_ai_message_bubble(marked.parse(api_response['answer']));
-        }
+    }
     catch (error) {
         add_ai_message_bubble("Sorry, I'm experiencing technical difficulties. Please try again.");   
     }
-    
+
     send_button.disabled = false;
 }
