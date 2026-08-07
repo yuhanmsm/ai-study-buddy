@@ -1,4 +1,6 @@
 const chat_history = document.getElementById('chat-history');
+const loading_bubble = document.createElement('div');
+loading_bubble.className = 'response-bubble';
 
 document.getElementById('question').addEventListener('keydown', function(event) {
     if (event.key === 'Enter') {
@@ -6,10 +8,24 @@ document.getElementById('question').addEventListener('keydown', function(event) 
     }
 });
 
+function add_loading_bubble() {
+    const loading_container = document.createElement('div');
+    loading_container.className = 'loading-container';
+    loading_bubble.appendChild(loading_container);
+
+    for (let i = 0; i < 3; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'dot';
+        loading_container.appendChild(dot);
+    }
+    
+    chat_history.appendChild(loading_bubble);
+    loading_bubble.scrollIntoView({behavior: "smooth"});
+}
 
 function add_user_message_bubble(user_question) {
     const new_message_bubble = document.createElement('div');
-    new_message_bubble.classList.add('message-bubble');
+    new_message_bubble.className = 'message-bubble';
     new_message_bubble.textContent = user_question;
     
     chat_history.appendChild(new_message_bubble);
@@ -18,8 +34,12 @@ function add_user_message_bubble(user_question) {
 }
 
 function add_ai_message_bubble(ai_response) {
+    if (loading_bubble && loading_bubble.parentNode) {
+        loading_bubble.parentNode.removeChild(loading_bubble)
+    }
+
     const new_message_bubble = document.createElement('div');
-    new_message_bubble.classList.add('response-bubble');
+    new_message_bubble.className = 'response-bubble';
     new_message_bubble.innerHTML = ai_response;
     
     chat_history.appendChild(new_message_bubble);
@@ -38,6 +58,8 @@ async function processQuestion() {
     const user_question_json = {
         question: user_question
     };
+
+    add_loading_bubble();
 
     try { 
         console.log(user_question_json);
