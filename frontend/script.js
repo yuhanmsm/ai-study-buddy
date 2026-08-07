@@ -1,5 +1,12 @@
 const chat_history = document.getElementById('chat-history');
 
+document.getElementById('question').addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+        processQuestion();
+    }
+});
+
+
 function add_user_message_bubble(user_question) {
     const new_message_bubble = document.createElement('div');
     new_message_bubble.classList.add('message-bubble');
@@ -7,6 +14,7 @@ function add_user_message_bubble(user_question) {
     
     chat_history.appendChild(new_message_bubble);
     chat_history.scrollTop = chat_history.scrollHeight;
+    new_message_bubble.scrollIntoView({behavior: "smooth"});
 }
 
 function add_ai_message_bubble(ai_response) {
@@ -16,6 +24,7 @@ function add_ai_message_bubble(ai_response) {
     
     chat_history.appendChild(new_message_bubble);
     chat_history.scrollTop = chat_history.scrollHeight;
+    new_message_bubble.scrollIntoView({behavior: "smooth"});
 }
 
 async function processQuestion() {
