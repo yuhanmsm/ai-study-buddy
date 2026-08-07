@@ -1,6 +1,5 @@
 const chat_history = document.getElementById('chat-history');
-const loading_bubble = document.createElement('div');
-loading_bubble.className = 'response-bubble';
+const loading_bubble = set_loading_bubble();
 
 document.getElementById('question').addEventListener('keydown', function(event) {
     if (event.key === 'Enter') {
@@ -8,7 +7,9 @@ document.getElementById('question').addEventListener('keydown', function(event) 
     }
 });
 
-function add_loading_bubble() {
+function set_loading_bubble() {
+    const loading_bubble = document.createElement('div');
+    loading_bubble.className = 'response-bubble';
     const loading_container = document.createElement('div');
     loading_container.className = 'loading-container';
     loading_bubble.appendChild(loading_container);
@@ -19,8 +20,8 @@ function add_loading_bubble() {
         loading_container.appendChild(dot);
     }
     
-    chat_history.appendChild(loading_bubble);
     loading_bubble.scrollIntoView({behavior: "smooth"});
+    return loading_bubble;
 }
 
 function add_user_message_bubble(user_question) {
@@ -59,7 +60,7 @@ async function processQuestion() {
         question: user_question
     };
 
-    add_loading_bubble();
+    chat_history.appendChild(loading_bubble);
 
     try { 
         console.log(user_question_json);
