@@ -42,6 +42,14 @@ function add_ai_message_bubble(ai_response) {
     const new_message_bubble = document.createElement('div');
     new_message_bubble.className = 'response-bubble';
     new_message_bubble.innerHTML = ai_response;
+
+    renderMathInElement(new_message_bubble, {
+        delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "$", right: "$", display: false}
+        ],
+        throwOnError: false
+    });
     
     chat_history.appendChild(new_message_bubble);
     chat_history.scrollTop = chat_history.scrollHeight;
@@ -76,6 +84,8 @@ async function processQuestion() {
 
         const api_response = await response.json();
         console.log(api_response);
+        console.log(marked.parse(api_response['answer']))
+        
         
         add_ai_message_bubble(marked.parse(api_response['answer']));
     }
