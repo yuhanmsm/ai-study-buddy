@@ -1,4 +1,6 @@
 const chat_history = document.getElementById('chat-history');
+const send_button = document.getElementById("sendButton");
+const textbox = document.getElementById("question");
 const loading_bubble = set_loading_bubble();
 
 document.getElementById('question').addEventListener('keydown', function(event) {
@@ -57,15 +59,15 @@ function add_ai_message_bubble(ai_response) {
 }
 
 async function processQuestion() {
-    const send_button = document.getElementById("sendButton");
-    const user_question = document.getElementById("question").value;
+    const user_question = textbox.value;
 
     send_button.disabled = true;
+    textbox.value = "";
 
     add_user_message_bubble(user_question);
     
     const user_question_json = {
-        question: user_question
+        question: user_question,
     };
 
     chat_history.appendChild(loading_bubble);
@@ -85,7 +87,6 @@ async function processQuestion() {
         const api_response = await response.json();
         console.log(api_response);
         console.log(marked.parse(api_response['answer']))
-        
         
         add_ai_message_bubble(marked.parse(api_response['answer']));
     }
