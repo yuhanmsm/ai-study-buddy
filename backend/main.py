@@ -7,7 +7,7 @@ import ai
 
 app = FastAPI()
 
-user_history = []
+interaction_history = []
 conversation_history = []
 
 app.add_middleware(
@@ -31,13 +31,16 @@ def test_response(request: ChatRequest):
     content = [{"type": "text", "text": user_question}]
     user_input = {"type": "user_input", "content": content}
 
-    user_history.append(user_input)
+    interaction_history.append(user_input)
     conversation_history.append(Message(role="user", text=user_question))
 
-    response = ai.ask_ai(user_history)
-    ai_response = response.steps[-1]
-    
-    return_response = ai_response.content[0].text
-    conversation_history.append(Message(role="model", text=return_response))
+    response = ai.ask_ai(interaction_history)
 
-    return {"answer": return_response}
+    for step in response.steps:
+        interaction_history.append(step.model_dump())
+
+    ai_response = response.steps[-1].content[0].text
+    
+    conversation_history.append(Message(role="model", text=ai_response))
+
+    return {"answer": ai_response}
