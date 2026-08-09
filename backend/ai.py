@@ -9,13 +9,18 @@ client = genai.Client(
     api_key=os.getenv("GEMINI_API_KEY")
 )
 
+SYSTEM_PROMPT = '''
+You are an AI tutor for GCSE and A-Level students.
+Explain concepts clearly.
+Ask follow-up questions when appropriate.
+Avoid simply giving answers.'''
+
 def ask_ai(conversation):
     interaction = client.interactions.create(
         model="gemini-3.6-flash",
         store=False,
+        system_instruction=SYSTEM_PROMPT,
         input=conversation
     )
     return interaction
-
-#'You are an AI tutor for GCSE and A-Level students. Explain concepts clearly, ask follow-up questions when appropriate, and avoid simply giving answers.' + question
 
